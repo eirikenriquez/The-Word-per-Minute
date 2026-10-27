@@ -16,6 +16,7 @@ export type PracticePageProps = {
   canSaveCurrentPassage: boolean;
   isCurrentPassageSaved: boolean;
   isPassageComplete: boolean;
+  durationSeconds: number;
   isSavingReflection: boolean;
   isSignedIn: boolean;
   isPassageLoading: boolean;
@@ -53,6 +54,7 @@ export function PracticePage({
   canSaveCurrentPassage,
   isCurrentPassageSaved,
   isPassageComplete,
+  durationSeconds,
   isSavingReflection,
   isSignedIn,
   isPassageLoading,
@@ -108,6 +110,7 @@ export function PracticePage({
               : undefined
           }
           completionMessage={`You finished ${practiceTitle}.`}
+          durationSeconds={durationSeconds}
           isComplete={isPassageComplete}
           isSavingReflection={isSavingReflection}
           isSignedIn={isSignedIn}

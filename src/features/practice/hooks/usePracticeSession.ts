@@ -37,6 +37,10 @@ export function usePracticeSession({
       finishedAt,
       now: metricTime,
     });
+  const durationSeconds =
+    startedAt && finishedAt
+      ? Math.max(0, Math.round((finishedAt - startedAt) / 1000))
+      : 0;
 
   useEffect(() => {
     if (!startedAt || finishedAt) return;
@@ -60,13 +64,14 @@ export function usePracticeSession({
     savedFinishAt.current = finishedAt;
     onCompletedAttempt({
       accuracy,
-      durationSeconds: Math.max(0, Math.round((finishedAt - startedAt) / 1000)),
+      durationSeconds,
       mistakeCount,
       typedCharacterCount: typedText.length,
       wpm,
     });
   }, [
     accuracy,
+    durationSeconds,
     finishedAt,
     isPassageComplete,
     mistakeCount,
@@ -128,6 +133,7 @@ export function usePracticeSession({
 
   return {
     accuracy,
+    durationSeconds,
     handleTyping,
     isPassageComplete,
     progress,

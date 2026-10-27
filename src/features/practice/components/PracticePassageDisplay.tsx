@@ -13,6 +13,7 @@ type PracticePassageDisplayProps = {
   canSaveReflection: boolean;
   completionActionLabel?: string;
   completionMessage: string;
+  durationSeconds: number;
   isComplete: boolean;
   isSavingReflection: boolean;
   isSignedIn: boolean;
@@ -40,6 +41,7 @@ export function PracticePassageDisplay({
   canSaveReflection,
   completionActionLabel,
   completionMessage,
+  durationSeconds,
   isComplete,
   isSavingReflection,
   isSignedIn,
@@ -90,7 +92,11 @@ export function PracticePassageDisplay({
           {passage.ref}{' '}
           <span className="text-ink-subtle">({translationName})</span>
         </p>
-        <p className="text-sm text-ink-subtle">Type what you see.</p>
+        <p className="text-sm text-ink-subtle" role="status">
+          {isComplete && !isPassageUnavailable
+            ? 'Passage complete'
+            : 'Type what you see.'}
+        </p>
       </div>
 
       <div
@@ -131,7 +137,7 @@ export function PracticePassageDisplay({
         <Transition
           key={`${passage.ref}:${completionMessage}`}
           as="div"
-          className="absolute inset-0 z-20 grid place-items-center overflow-y-auto bg-gradient-to-b from-canvas/80 via-canvas/35 to-canvas/80 px-4 py-4 text-center backdrop-blur-[2px]"
+          className="absolute inset-0 z-20 grid place-items-center overflow-y-auto bg-gradient-to-b from-canvas/80 via-canvas/35 to-canvas/80 px-4 py-2 text-center backdrop-blur-[2px]"
           enter="transition-opacity duration-500 ease-out motion-reduce:transition-none"
           enterFrom="opacity-0"
           enterTo="opacity-100"
@@ -140,23 +146,35 @@ export function PracticePassageDisplay({
           leaveTo="opacity-0"
           show={isComplete && !isPassageUnavailable}
         >
-          <div className="grid w-full max-w-2xl justify-items-center gap-3">
+          <div className="grid w-full max-w-2xl justify-items-center gap-2">
             <p className="text-sm font-semibold uppercase tracking-wide text-ink-subtle">
               Complete
             </p>
-            <p className="text-lg font-semibold text-ink">
-              {completionMessage}
-            </p>
+            <p className="text-sm text-ink-muted">{completionMessage}</p>
 
-            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-lg text-ink-muted">
-              <p>
-                <strong className="font-semibold text-ink">{wpm}</strong> WPM
+            <div className="flex flex-wrap justify-center gap-x-8 gap-y-2">
+              <p className="grid justify-items-center gap-0.5">
+                <strong className="text-3xl font-semibold leading-none text-ink sm:text-4xl">
+                  {wpm}
+                </strong>
+                <span className="text-xs font-medium uppercase tracking-wide text-ink-muted">
+                  WPM
+                </span>
               </p>
-              <p>
-                <strong className="font-semibold text-ink">{accuracy}%</strong>{' '}
-                accuracy
+              <p className="grid justify-items-center gap-0.5">
+                <strong className="text-3xl font-semibold leading-none text-ink sm:text-4xl">
+                  {accuracy}%
+                </strong>
+                <span className="text-xs font-medium uppercase tracking-wide text-ink-muted">
+                  Accuracy
+                </span>
               </p>
             </div>
+
+            <p className="text-xs text-ink-subtle">
+              Duration {Math.floor(durationSeconds / 60)}:
+              {String(durationSeconds % 60).padStart(2, '0')}
+            </p>
 
             {attemptSaveErrorMessage && (
               <p

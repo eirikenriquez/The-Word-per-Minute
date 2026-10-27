@@ -365,6 +365,7 @@ export function PracticeRoute() {
         }
         isCurrentPassageSaved={isCurrentPassageSaved}
         isPassageComplete={practiceSession.isPassageComplete}
+        durationSeconds={practiceSession.durationSeconds}
         isSavingReflection={isSavingReflection}
         isSignedIn={authSession.isSignedIn}
         isPassageLoading={isPassageUnavailable && !passageLoadError}
