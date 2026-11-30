@@ -60,6 +60,7 @@ function AuthPopoverContent({
 
     setActiveMenuRequest(menuRequest);
     if (!isOpen) {
+      if (menuRequest.mode === 'signIn') buttonRef.current?.focus();
       buttonRef.current?.click();
     }
 

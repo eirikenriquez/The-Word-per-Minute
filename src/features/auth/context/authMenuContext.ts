@@ -2,12 +2,13 @@ import { createContext, useContext } from 'react';
 
 export type AuthMenuRequest = {
   id: number;
-  mode: 'signUp';
+  mode: 'signIn' | 'signUp';
 };
 
 export type AuthMenuContextValue = {
   clearMenuRequest: () => void;
   menuRequest: AuthMenuRequest | null;
+  openSignInMenu: () => void;
   openSignUpMenu: () => void;
 };
 

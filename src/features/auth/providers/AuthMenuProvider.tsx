@@ -20,11 +20,11 @@ export function AuthMenuProvider({ children }: AuthMenuProviderProps) {
     setMenuRequest(null);
   }, []);
 
-  const openSignUpMenu = useCallback(() => {
+  const openMenu = useCallback((mode: AuthMenuRequest['mode']) => {
     nextRequestId.current += 1;
     setMenuRequest({
       id: nextRequestId.current,
-      mode: 'signUp',
+      mode,
     });
   }, []);
 
@@ -32,9 +32,10 @@ export function AuthMenuProvider({ children }: AuthMenuProviderProps) {
     () => ({
       clearMenuRequest,
       menuRequest,
-      openSignUpMenu,
+      openSignInMenu: () => openMenu('signIn'),
+      openSignUpMenu: () => openMenu('signUp'),
     }),
-    [clearMenuRequest, menuRequest, openSignUpMenu],
+    [clearMenuRequest, menuRequest, openMenu],
   );
 
   return (

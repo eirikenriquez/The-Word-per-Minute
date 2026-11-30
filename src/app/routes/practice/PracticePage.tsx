@@ -1,3 +1,4 @@
+import { useAuthMenu } from '../../../features/auth/context/authMenuContext';
 import { PracticeControls } from '../../../features/practice/components/PracticeControls';
 import { PracticeLiveMetrics } from '../../../features/practice/components/PracticeLiveMetrics';
 import { PracticePassageDisplay } from '../../../features/practice/components/PracticePassageDisplay';
@@ -80,6 +81,7 @@ export function PracticePage({
   onSelectSavedPassage,
   onTypingChange,
 }: PracticePageProps) {
+  const { openSignInMenu } = useAuthMenu();
   const isPassageUnavailable = isPassageLoading || Boolean(passageLoadError);
   return (
     <div className="grid gap-8">
@@ -124,6 +126,7 @@ export function PracticePage({
               : undefined
           }
           onSaveReflection={onSaveReflection}
+          onSignIn={openSignInMenu}
           onTypingChange={onTypingChange}
           passage={passage}
           reflectionError={reflectionError}

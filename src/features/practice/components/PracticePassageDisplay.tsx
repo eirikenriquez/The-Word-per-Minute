@@ -24,6 +24,7 @@ type PracticePassageDisplayProps = {
   onTypingChange: (typedText: string) => void;
   onCompletionAction?: () => void;
   onSaveReflection: (reflection: string) => Promise<boolean>;
+  onSignIn: () => void;
   passage: PracticePassage;
   reflectionError: string | null;
   translationName: string;
@@ -52,6 +53,7 @@ export function PracticePassageDisplay({
   onTypingChange,
   onCompletionAction,
   onSaveReflection,
+  onSignIn,
   passage,
   reflectionError,
   translationName,
@@ -219,6 +221,7 @@ export function PracticePassageDisplay({
                 reflectionError={reflectionError}
                 translationName={translationName}
                 onSaveReflection={onSaveReflection}
+                onSignIn={onSignIn}
               />
             </>
           )}
