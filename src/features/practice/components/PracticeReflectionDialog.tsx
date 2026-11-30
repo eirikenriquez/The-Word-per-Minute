@@ -33,15 +33,20 @@ export function PracticeReflectionDialog({
   reflectionError,
 }: PracticeReflectionDialogProps) {
   const [reflectionText, setReflectionText] = useState('');
-  const [hasSavedReflection, setHasSavedReflection] = useState(false);
+  const [savedReflection, setSavedReflection] = useState<string | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const reflectionInputRef = useRef<HTMLTextAreaElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const isViewingReflection = isSignedIn && savedReflection !== null;
 
   async function saveReflection() {
-    const didSave = await onSaveReflection(reflectionText);
+    const submittedText = reflectionText.trim();
+    if (!canSaveReflection || !submittedText || isSavingReflection) return;
+
+    const didSave = await onSaveReflection(submittedText);
     if (!didSave) return;
 
-    setHasSavedReflection(true);
+    setSavedReflection(submittedText);
     setReflectionText('');
     setIsOpen(false);
   }
@@ -53,12 +58,12 @@ export function PracticeReflectionDialog({
         variant="ghost"
         onClick={() => setIsOpen(true)}
       >
-        Add reflection
+        {isViewingReflection ? 'View reflection' : 'Add reflection'}
       </Button>
 
       <Dialog
         className="fixed inset-0 z-50 grid place-items-center px-4 py-6"
-        initialFocus={reflectionInputRef}
+        initialFocus={isViewingReflection ? closeButtonRef : reflectionInputRef}
         open={isOpen}
         onClose={setIsOpen}
       >
@@ -72,7 +77,9 @@ export function PracticeReflectionDialog({
         >
           <div className="grid gap-2">
             <DialogTitle className="text-lg font-semibold text-ink">
-              What stood out to you?
+              {isViewingReflection
+                ? 'Your reflection'
+                : 'What stood out to you?'}
             </DialogTitle>
             <p className="text-sm font-medium text-accent-ink">
               {passageReference}{' '}
@@ -80,38 +87,50 @@ export function PracticeReflectionDialog({
                 · {translationName}
               </span>
             </p>
-            <DialogDescription className="text-sm leading-6 text-ink-muted">
-              Save a short reflection from this passage to your practice
-              history.
-            </DialogDescription>
+            {!isViewingReflection && (
+              <DialogDescription className="text-sm leading-6 text-ink-muted">
+                Save a short reflection from this passage to your practice
+                history.
+              </DialogDescription>
+            )}
           </div>
 
-          <label className="grid gap-2">
-            <span className="text-sm font-medium text-ink">
-              Your reflection
-            </span>
-            <textarea
-              className="h-40 min-h-32 resize-y rounded-md border border-line-strong bg-canvas p-3 text-base leading-7 text-ink outline-none transition placeholder:text-ink-subtle focus:border-accent focus:ring-2 focus:ring-accent-soft disabled:bg-surface-muted disabled:text-ink-subtle sm:h-44"
-              disabled={
-                !isSignedIn ||
-                hasSavedReflection ||
-                Boolean(attemptSaveErrorMessage)
-              }
-              placeholder={
-                isSignedIn
-                  ? 'Write a short reflection from this passage...'
-                  : 'Create an account to keep reflections with your practice history.'
-              }
-              ref={reflectionInputRef}
-              value={reflectionText}
-              onChange={(event) => {
-                setReflectionText(event.target.value);
-                setHasSavedReflection(false);
-              }}
-            />
-          </label>
+          {isViewingReflection ? (
+            <p className="rounded-md border border-line bg-canvas p-3 text-base leading-7 whitespace-pre-wrap wrap-anywhere text-ink">
+              {savedReflection}
+            </p>
+          ) : (
+            <label className="grid gap-2">
+              <span className="text-sm font-medium text-ink">
+                Your reflection
+              </span>
+              <textarea
+                className="h-40 min-h-32 resize-y rounded-md border border-line-strong bg-canvas p-3 text-base leading-7 text-ink outline-none transition placeholder:text-ink-subtle focus:border-accent focus:ring-2 focus:ring-accent-soft disabled:bg-surface-muted disabled:text-ink-subtle sm:h-44"
+                disabled={!isSignedIn || Boolean(attemptSaveErrorMessage)}
+                readOnly={isSavingReflection}
+                placeholder={
+                  isSignedIn
+                    ? 'Write a short reflection from this passage...'
+                    : 'Create an account to keep reflections with your practice history.'
+                }
+                ref={reflectionInputRef}
+                value={reflectionText}
+                onChange={(event) => setReflectionText(event.target.value)}
+              />
+            </label>
+          )}
 
-          {isSignedIn ? (
+          {isViewingReflection ? (
+            <div className="flex justify-end border-t border-line pt-4">
+              <Button
+                ref={closeButtonRef}
+                variant="secondary"
+                onClick={() => setIsOpen(false)}
+              >
+                Close
+              </Button>
+            </div>
+          ) : isSignedIn ? (
             <div className="grid gap-3 border-t border-line pt-4">
               <div className="flex flex-wrap items-center justify-end gap-2">
                 <Button variant="ghost" onClick={() => setIsOpen(false)}>
@@ -121,17 +140,12 @@ export function PracticeReflectionDialog({
                   disabled={
                     !canSaveReflection ||
                     !reflectionText.trim() ||
-                    hasSavedReflection ||
                     isSavingReflection
                   }
                   variant="secondary"
                   onClick={saveReflection}
                 >
-                  {isSavingReflection
-                    ? 'Saving...'
-                    : hasSavedReflection
-                      ? 'Saved'
-                      : 'Save reflection'}
+                  {isSavingReflection ? 'Saving...' : 'Save reflection'}
                 </Button>
               </div>
               {!canSaveReflection && !attemptSaveErrorMessage && (
@@ -147,13 +161,11 @@ export function PracticeReflectionDialog({
                   {attemptSaveErrorMessage}
                 </p>
               )}
-              {hasSavedReflection && (
-                <p className="text-sm font-medium text-accent-ink">
-                  Reflection saved.
-                </p>
-              )}
               {reflectionError && (
-                <p className="text-sm text-red-700 dark:text-red-300">
+                <p
+                  className="text-sm text-red-700 dark:text-red-300"
+                  role="alert"
+                >
                   {reflectionError}
                 </p>
               )}
