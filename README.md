@@ -35,9 +35,9 @@ Current priorities and known limitations are tracked in [`docs/product-status.md
 
 ## Product Preview
 
-The practice experience keeps the selected passage at the centre of the page while providing live progress and typing feedback.
+Practice opens ready for typing, with a caret and live feedback on speed, accuracy, and progress. Use Tab then Enter to restart while typing. Finishing a passage shows your final WPM, accuracy, and elapsed time.
 
-![Typing a Bible passage in The Word per Minute](docs/images/practice-page.png)
+![Practice page ready for typing with a visible caret and live metrics](docs/images/practice-page.jpg)
 
 ## Technology
 
