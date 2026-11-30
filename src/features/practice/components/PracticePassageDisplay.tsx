@@ -215,7 +215,9 @@ export function PracticePassageDisplay({
                 canSaveReflection={canSaveReflection}
                 isSavingReflection={isSavingReflection}
                 isSignedIn={isSignedIn}
+                passageReference={passage.ref}
                 reflectionError={reflectionError}
+                translationName={translationName}
                 onSaveReflection={onSaveReflection}
               />
             </>

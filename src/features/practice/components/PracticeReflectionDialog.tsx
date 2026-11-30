@@ -1,4 +1,10 @@
-import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react';
+import {
+  Dialog,
+  DialogBackdrop,
+  DialogDescription,
+  DialogPanel,
+  DialogTitle,
+} from '@headlessui/react';
 import { useRef, useState } from 'react';
 import { Button } from '../../../components/ui/Button';
 
@@ -7,6 +13,8 @@ type PracticeReflectionDialogProps = {
   canSaveReflection: boolean;
   isSavingReflection: boolean;
   isSignedIn: boolean;
+  passageReference: string;
+  translationName: string;
   onSaveReflection: (reflection: string) => Promise<boolean>;
   reflectionError: string | null;
 };
@@ -19,6 +27,8 @@ export function PracticeReflectionDialog({
   canSaveReflection,
   isSavingReflection,
   isSignedIn,
+  passageReference,
+  translationName,
   onSaveReflection,
   reflectionError,
 }: PracticeReflectionDialogProps) {
@@ -52,24 +62,36 @@ export function PracticeReflectionDialog({
         open={isOpen}
         onClose={setIsOpen}
       >
+        <DialogBackdrop
+          transition
+          className="fixed inset-0 bg-black/25 transition-opacity duration-150 data-closed:opacity-0 motion-reduce:transition-none dark:bg-black/50"
+        />
         <DialogPanel
           transition
-          className="grid w-full max-w-xl gap-4 rounded-xl border border-line bg-surface p-5 text-left shadow-2xl transition duration-150 ease-out data-closed:translate-y-1 data-closed:scale-[0.98] data-closed:opacity-0 data-enter:duration-150 data-leave:duration-100 data-leave:ease-in motion-reduce:transform-none motion-reduce:transition-none"
+          className="relative grid max-h-[calc(100dvh-3rem)] w-full max-w-xl gap-5 overflow-y-auto rounded-xl border border-line bg-surface p-6 text-left shadow-2xl transition duration-150 ease-out data-closed:translate-y-1 data-closed:scale-[0.98] data-closed:opacity-0 data-enter:duration-150 data-leave:duration-100 data-leave:ease-in motion-reduce:transform-none motion-reduce:transition-none sm:p-7"
         >
-          <div className="grid gap-1">
+          <div className="grid gap-2">
             <DialogTitle className="text-lg font-semibold text-ink">
               What stood out to you?
             </DialogTitle>
-            <p className="text-sm text-ink-muted">
+            <p className="text-sm font-medium text-accent-ink">
+              {passageReference}{' '}
+              <span className="font-normal text-ink-subtle">
+                · {translationName}
+              </span>
+            </p>
+            <DialogDescription className="text-sm leading-6 text-ink-muted">
               Save a short reflection from this passage to your practice
               history.
-            </p>
+            </DialogDescription>
           </div>
 
           <label className="grid gap-2">
-            <span className="sr-only">Reflection</span>
+            <span className="text-sm font-medium text-ink">
+              Your reflection
+            </span>
             <textarea
-              className="h-32 resize-none rounded-md border border-line-strong bg-canvas p-3 text-sm text-ink outline-none transition placeholder:text-ink-subtle focus:border-accent focus:ring-2 focus:ring-accent-soft disabled:bg-surface-muted disabled:text-ink-subtle"
+              className="h-40 min-h-32 resize-y rounded-md border border-line-strong bg-canvas p-3 text-base leading-7 text-ink outline-none transition placeholder:text-ink-subtle focus:border-accent focus:ring-2 focus:ring-accent-soft disabled:bg-surface-muted disabled:text-ink-subtle sm:h-44"
               disabled={
                 !isSignedIn ||
                 hasSavedReflection ||
@@ -90,7 +112,7 @@ export function PracticeReflectionDialog({
           </label>
 
           {isSignedIn ? (
-            <div className="grid gap-3">
+            <div className="grid gap-3 border-t border-line pt-4">
               <div className="flex flex-wrap items-center justify-end gap-2">
                 <Button variant="ghost" onClick={() => setIsOpen(false)}>
                   Cancel
@@ -137,7 +159,7 @@ export function PracticeReflectionDialog({
               )}
             </div>
           ) : (
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
               <p className="text-sm text-ink-muted">
                 Sign in or create an account to save reflections after practice.
               </p>
