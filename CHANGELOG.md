@@ -23,6 +23,9 @@ During public alpha:
 - Redesigned Home around a two-column desktop hero, animated catalogue counts, a focused reading preview, flat theme rows, and a compact signed-out account prompt.
 - Added Source Serif 4 as the Scripture reading face while retaining Instrument Sans for interface copy.
 - Refined the shared navigation and account controls with text labels, distinct hover and selected underlines, a visible account label, and a simplified signed-out authentication form.
+- Improved Practice with clearer typing feedback, a smoother caret, automatic typing focus, and keyboard restart.
+- Kept the current passage visible while the next one loads and made final WPM, accuracy, and elapsed time easier to scan.
+- Added passage context to the reflection dialog, a read-only view after saving, and a sign-in action for guests.
 
 ## [0.2.0] - 2026-07-27
 

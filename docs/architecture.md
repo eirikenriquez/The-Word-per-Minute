@@ -255,6 +255,8 @@ flowchart LR
 
 `PracticeRoute` coordinates the selected source and creates persistence inputs. `usePracticePassage` normalizes either source into one typing target. `usePracticeSession` calculates live metrics without knowing where the passage came from.
 
+`PracticeRoute` keeps the current passage visible while the next selection loads. Practice focuses the typing input on arrival, restart, and after the next passage loads. On completion, focus moves to Restart. `PracticePage` passes the guest reflection dialog a callback to open the header’s sign-in menu after the dialog closes.
+
 For a signed-in user, a completed result is stored through the attempt store. The returned attempt ID allows an optional reflection update. A cloud failure does not make the already completed typing session incomplete.
 
 ### Authentication and storage switching
